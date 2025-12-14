@@ -9,9 +9,9 @@ import (
 const (
 	mInKm                      = 1000.0 // количество метров в километре (для float64).
 	minInH                     = 60.0   // количество минут в часе (для float64).
-	stepLengthCoefficient      = 0.45 // коэффициент для расчета длины шага на основе роста.
-	walkingCaloriesCoefficient = 0.5  // коэффициент для расчета калорий при ходьбе.
-	runningCaloriesCoefficient = 1.0  // Условный коэффициент для бега (1.0 - для простоты, т.к. в ТЗ нет его явного значения, но он подразумевается).
+	stepLengthCoefficient      = 0.45   // коэффициент для расчета длины шага на основе роста.
+	walkingCaloriesCoefficient = 0.5    // коэффициент для расчета калорий при ходьбе.
+	runningCaloriesCoefficient = 1.0    // Условный коэффициент для бега (1.0 - для простоты, т.к. в ТЗ нет его явного значения, но он подразумевается).
 )
 
 var (
@@ -76,15 +76,15 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	// (weight * meanSpeed * durationInMinutes) / minInH
 	spentCalories := (weight * meanSpeed * durationInMinutes) / minInH
 
-	// В ТЗ не указан коэффициент для бега, но для большей точности расчетов (как в 4 спринте) 
+	// В ТЗ не указан коэффициент для бега, но для большей точности расчетов (как в 4 спринте)
 	// добавляем условный runningCaloriesCoefficient, иначе результат будет отличаться.
 	// Используем его для единообразия, предполагая, что формула для бега была:
-	// Калории = (90 * вес * скорость в км/ч * время в ч) / 1000 * 60 * X 
+	// Калории = (90 * вес * скорость в км/ч * время в ч) / 1000 * 60 * X
 	// или просто: (коэффициент_бега * вес * время_в_минутах * скорость) / minInH
-	
+
 	// Следуем формуле из ТЗ: (weight * meanSpeed * durationInMinutes) / minInH
 	// без дополнительного коэффициента:
-	
+
 	return spentCalories, nil
 }
 
@@ -109,7 +109,7 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 	// Рассчитываем базовые калории по формуле из ТЗ для бега/ходьбы:
 	// (weight * meanSpeed * durationInMinutes) / minInH
 	baseCalories := (weight * meanSpeed * durationInMinutes) / minInH
-	
+
 	// Корректируем с помощью коэффициента для ходьбы
 	spentCalories := baseCalories * walkingCaloriesCoefficient
 

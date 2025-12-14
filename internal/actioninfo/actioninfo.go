@@ -1,4 +1,3 @@
-
 package actioninfo
 
 import (
@@ -22,14 +21,14 @@ func Info(dataset []string, dp DataParser) {
 			log.Printf("Ошибка парсинга данных '%s': %v\n", datastring, err)
 			continue
 		}
-		
+
 		// Шаг 2: Формирование информации
 		info, err := dp.ActionInfo()
 		if err != nil {
 			log.Printf("Ошибка формирования информации: %v\n", err)
 			continue
 		}
-		
+
 		// Шаг 3: Вывод результата
 		log.Println(info)
 	}
